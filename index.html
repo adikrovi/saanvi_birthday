@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jurassic Safari - Birthday Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="safari-header">
+            <div class="logo">
+                <h1>JURASSIC SAFARI</h1>
+                <p class="tagline">Welcome to the Jungle Expedition</p>
+            </div>
+        </header>
+
+        <!-- Main Safari Area -->
+        <div class="safari-viewport">
+            <!-- Jungle Background -->
+            <div class="jungle-background">
+                <div class="jungle-layer layer-1"></div>
+                <div class="jungle-layer layer-2"></div>
+                <div class="jungle-layer layer-3"></div>
+                
+                <!-- Dinosaurs -->
+                <div class="dinosaur dino-1">🦖</div>
+                <div class="dinosaur dino-2">🦕</div>
+                <div class="dinosaur dino-3">🦖</div>
+                
+                <!-- Jungle Foliage -->
+                <div class="foliage foliage-1">🌿</div>
+                <div class="foliage foliage-2">🌿</div>
+                <div class="foliage foliage-3">🌿</div>
+                <div class="foliage foliage-4">🌿</div>
+                <div class="foliage foliage-5">🌿</div>
+                <div class="foliage foliage-6">🌿</div>
+                
+                <!-- Floating Leaves -->
+                <div class="leaf leaf-1">🍃</div>
+                <div class="leaf leaf-2">🍃</div>
+                <div class="leaf leaf-3">🍃</div>
+                <div class="leaf leaf-4">🍃</div>
+                <div class="leaf leaf-5">🍃</div>
+            </div>
+
+            <!-- Discovery Canvas -->
+            <div class="discovery-canvas" id="discoveryCanvas">
+                <div class="discovery-message" id="discoveryMessage">
+                    <div class="message-content">
+                        <h2 id="discoveryTitle">Welcome, Explorer!</h2>
+                        <p id="discoveryText">Click "Explore Jungle" to begin your adventure...</p>
+                    </div>
+                </div>
+                <div class="discovered-image-container" id="imageContainer">
+                    <img id="discoveredImage" src="" alt="Discovery">
+                    <div class="image-overlay">
+                        <p class="discovery-count" id="discoveryCount">Discovery 0 / 0</p>
+                    </div>
+                    <!-- Leaf Cover Overlay -->
+                    <div class="leaf-cover" id="leafCover">
+                        <div class="swipe-hint">👆 Swipe the leaves to reveal the discovery!</div>
+                        <div class="cover-leaf leaf-cover-1">🍃</div>
+                        <div class="cover-leaf leaf-cover-2">🍃</div>
+                        <div class="cover-leaf leaf-cover-3">🍃</div>
+                        <div class="cover-leaf leaf-cover-4">🍃</div>
+                        <div class="cover-leaf leaf-cover-5">🍃</div>
+                        <div class="cover-leaf leaf-cover-6">🍃</div>
+                        <div class="cover-leaf leaf-cover-7">🍃</div>
+                        <div class="cover-leaf leaf-cover-8">🍃</div>
+                        <div class="cover-leaf leaf-cover-9">🍃</div>
+                        <div class="cover-leaf leaf-cover-10">🍃</div>
+                        <div class="cover-leaf leaf-cover-11">🍃</div>
+                        <div class="cover-leaf leaf-cover-12">🍃</div>
+                        <div class="cover-leaf leaf-cover-13">🍃</div>
+                        <div class="cover-leaf leaf-cover-14">🍃</div>
+                        <div class="cover-leaf leaf-cover-15">🍃</div>
+                        <div class="cover-leaf leaf-cover-16">🍃</div>
+                        <div class="cover-leaf leaf-cover-17">🍃</div>
+                        <div class="cover-leaf leaf-cover-18">🍃</div>
+                        <div class="cover-leaf leaf-cover-19">🍃</div>
+                        <div class="cover-leaf leaf-cover-20">🍃</div>
+                        <div class="cover-leaf leaf-cover-21">🍃</div>
+                        <div class="cover-leaf leaf-cover-22">🍃</div>
+                        <div class="cover-leaf leaf-cover-23">🍃</div>
+                        <div class="cover-leaf leaf-cover-24">🍃</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Safari Controls (Outside viewport to ensure clickability) -->
+        <div class="safari-controls">
+            <button class="control-btn explore-btn" id="exploreBtn">
+                <span class="btn-icon">🌿</span>
+                <span>Explore Jungle</span>
+            </button>
+            <button class="control-btn prev-btn" id="prevBtn" disabled>
+                <span class="btn-icon">⬅️</span>
+                <span>Previous Discovery</span>
+            </button>
+            <button class="control-btn next-btn" id="nextBtn">
+                <span class="btn-icon">➡️</span>
+                <span>Next Discovery</span>
+            </button>
+            <button class="control-btn shuffle-btn" id="shuffleBtn">
+                <span class="btn-icon">🔀</span>
+                <span>Shuffle Route</span>
+            </button>
+        </div>
+
+        <!-- Progress Tracker -->
+        <div class="progress-section">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p class="progress-text" id="progressText">Ready to explore...</p>
+        </div>
+
+        <!-- Ending Page (Hidden initially) -->
+        <div class="ending-page" id="endingPage">
+            <div class="ending-content">
+                <div class="ending-celebration">
+                    <h1 class="ending-title">🎉 SAFARI COMPLETE! 🎉</h1>
+                    <h2 class="ending-subtitle">Congratulations, Explorer!</h2>
+                    <p class="ending-message">
+                        You've successfully completed your Jurassic Safari adventure!<br>
+                        You discovered all <span id="totalDiscoveries">0</span> treasures hidden in the jungle.
+                    </p>
+                    <div class="ending-animation">
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                    </div>
+                    <p class="birthday-wish">🎂 Happy Birthday, Saanvi! 🎂</p>
+                    <button class="control-btn restart-btn" id="restartBtn">
+                        <span class="btn-icon">🔄</span>
+                        <span>Explore Again</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
